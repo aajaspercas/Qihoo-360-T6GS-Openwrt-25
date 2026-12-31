@@ -1,0 +1,5 @@
+ M target/linux/ramips/image/mt7621.mk
+ M target/linux/ramips/mt7621/base-files/etc/board.d/02_network
+?? 360t6gs.config
+?? build.log
+?? target/linux/ramips/dts/mt7621_qihoo_360t6gs.dts

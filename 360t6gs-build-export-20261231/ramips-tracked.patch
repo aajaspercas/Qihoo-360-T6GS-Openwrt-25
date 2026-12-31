@@ -1,0 +1,33 @@
+diff --git a/target/linux/ramips/image/mt7621.mk b/target/linux/ramips/image/mt7621.mk
+index 1b6360b9d6..61eac42b12 100644
+--- a/target/linux/ramips/image/mt7621.mk
++++ b/target/linux/ramips/image/mt7621.mk
+@@ -3891,3 +3891,14 @@ define Device/zyxel_wsm20
+   KERNEL_INITRAMFS := kernel-bin | lzma | fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb | znet-header V1.00(ABZF.0)C0
+ endef
+ TARGET_DEVICES += zyxel_wsm20
++
++define Device/qihoo_360t6gs
++  $(Device/dsa-migration)
++  $(Device/uimage-lzma-loader)
++  IMAGE_SIZE := 16064k
++  DEVICE_VENDOR := Qihoo
++  DEVICE_MODEL := 360T6GS
++  DEVICE_PACKAGES := kmod-mt7915-firmware -uboot-envtools
++  SUPPORTED_DEVICES += 360,360t6gs
++endef
++TARGET_DEVICES += qihoo_360t6gs
+diff --git a/target/linux/ramips/mt7621/base-files/etc/board.d/02_network b/target/linux/ramips/mt7621/base-files/etc/board.d/02_network
+index dc5ddadcb5..f4d2a7179c 100644
+--- a/target/linux/ramips/mt7621/base-files/etc/board.d/02_network
++++ b/target/linux/ramips/mt7621/base-files/etc/board.d/02_network
+@@ -7,6 +7,9 @@ ramips_setup_interfaces()
+ 	local board="$1"
+ 
+ 	case $board in
++	qihoo,360t6gs)
++		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
++		;;
+ 	alfa-network,ax1800rm|\
+ 	ampedwireless,ally-r1900k|\
+ 	asus,rt-ax53u|\
